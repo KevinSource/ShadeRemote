@@ -1,0 +1,14 @@
+# Arduino build output (the compiled firmware contains the remote key)
+build/
+*.bin
+*.elf
+*.map
+*.hex
+
+# Credentials, in case one ever gets copied into the project
+HomeNetwork.h
+
+# Editor and Windows clutter
+.vscode/
+Thumbs.db
+desktop.ini

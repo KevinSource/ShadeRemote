@@ -1,0 +1,18 @@
+# Let Git detect text files and normalize their line endings
+* text=auto
+
+# Text files: keep Windows line endings when checked out
+*.ino  text eol=crlf
+*.h    text eol=crlf
+*.md   text eol=crlf
+*.txt  text eol=crlf
+*.yaml text eol=crlf
+*.yml  text eol=crlf
+*.bas  text eol=crlf
+
+# Binary files: store as-is, never diff or change
+*.xlsm binary
+*.xlsx binary
+*.zip  binary
+*.png  binary
+*.jpg  binary

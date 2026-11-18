@@ -1,0 +1,46 @@
+# ShadeRemote
+
+Handheld ESP-NOW remote for the roller shades (firmware in the separate repo `ShadeMCU_CONFIGURE`).
+
+## Hardware
+
+- ESP32-C3 SuperMini (HW-466AB)
+- Waveshare 1.54" e-paper, 200x200, SPI (8-pin)
+- Three momentary buttons: Select, Up, Down
+- Later: EEMB 1100 mAh LiPo through a protected TP4056 module, power switch, battery-voltage divider
+
+Design and reasons: `DECISIONS.md` in the `ShadeMCU_CONFIGURE` repo (2026-11-13 channel sweep, 2026-11-18 e-paper + Select).
+
+## Pins
+
+| Function | GPIO |
+|---|---|
+| Select button (to GND) | 0 |
+| Up button (to GND) | 1 |
+| Down button (to GND) | 3 |
+| Battery voltage (1 MΩ / 1 MΩ divider + 0.1 µF) | 4 |
+| E-paper BUSY | 5 |
+| E-paper CLK | 6 |
+| E-paper DIN | 7 |
+| E-paper CS | 10 |
+| E-paper DC | 20 |
+| E-paper RST | 21 |
+| E-paper VCC / GND | 3.3 / G |
+| Leave free (boot strapping, onboard LED, BOOT button) | 2, 8, 9 |
+
+Only GPIO 0-5 can wake the C3 from deep sleep, so the buttons are there.
+
+Power: USB while developing. Battery later goes TP4056 OUT+ -> switch -> **5V** pin (never 3.3). Don't plug USB into the C3 while the battery is connected.
+
+## Building
+
+- Board: **ESP32C3 Dev Module** (esp32 by Espressif Systems), **USB CDC On Boot: Enabled**
+- Libraries: `ShadeRemoteProtocol` (lives in the ShadeMCU_CONFIGURE repo; linked into the Arduino libraries folder), `HomeNetwork.h` with `SHADE_REMOTE_KEY` (same key as the shades), later GxEPD2 for the display
+- While the board sleeps its USB port disappears. To upload: press a button and upload within 15 s, or hold BOOT, tap RESET, release BOOT.
+
+## Steps
+
+1. Button + deep-sleep test (current)
+2. E-paper test (once the display arrives; check V1 vs V2 module)
+3. Remote: Select cycles shades learned from acks, Up/Down send with the 1/6/11 channel sweep, show the answer
+4. Battery, TP4056, case
