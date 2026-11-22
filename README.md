@@ -30,6 +30,8 @@ Design and reasons: `DECISIONS.md` in the `ShadeMCU_CONFIGURE` repo (2026-11-13 
 
 Only GPIO 0-5 can wake the C3 from deep sleep, so the buttons are there.
 
+Wire each 4-leg tactile button by **diagonally opposite legs** (one to the GPIO, one to GND). Legs on the same side are always connected inside the button, so a button turned 90° shorts its pin to GND permanently: every button reads pressed at boot and the board wakes from deep sleep immediately.
+
 Power: USB while developing. Battery later goes TP4056 OUT+ -> switch -> **5V** pin (never 3.3). Don't plug USB into the C3 while the battery is connected.
 
 ## Building
@@ -40,7 +42,7 @@ Power: USB while developing. Battery later goes TP4056 OUT+ -> switch -> **5V** 
 
 ## Steps
 
-1. Button + deep-sleep test (current)
-2. E-paper test (once the display arrives; check V1 vs V2 module)
+1. Button + deep-sleep test - done 2026-11-18 (buttons, sleep and wake-by-button all work)
+2. E-paper test (current): `EpaperTest/EpaperTest.ino`. Module is V2 (Rev2.1) = GxEPD2_154_D67; needs the GxEPD2 library
 3. Remote: Select cycles shades learned from acks, Up/Down send with the 1/6/11 channel sweep, show the answer
 4. Battery, TP4056, case

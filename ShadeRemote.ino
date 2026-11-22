@@ -103,26 +103,37 @@ void setup() {
 
 void goToSleep() {
   Serial.println("No presses - going to deep sleep. Press any button to wake.");
-  Serial.flush();
   ledOn(false);
 
-  // Don't sleep with a button held down, or it would wake straight back up
+  // Don't sleep with a button held down, or it would wake straight back up (give up after 3 s)
+  unsigned long t0 = millis();
   bool anyHeld = true;
-  while (anyHeld) {
+  while (anyHeld && millis() - t0 < 3000) {
     anyHeld = false;
     for (int i = 0; i < BUTTON_COUNT; i++) {
       if (digitalRead(buttons[i].pin) == LOW) anyHeld = true;
     }
     delay(10);
   }
+  Serial.printf("  pins Select/Up/Down = %d/%d/%d (1 = released)%s\n",
+                digitalRead(PIN_SELECT), digitalRead(PIN_UP), digitalRead(PIN_DOWN),
+                anyHeld ? "  - a button still reads pressed!" : "");
 
   // Keep the pull-ups on in deep sleep so the pins sit HIGH until pressed
   for (int i = 0; i < BUTTON_COUNT; i++) {
     gpio_pullup_en((gpio_num_t)buttons[i].pin);
     gpio_pulldown_dis((gpio_num_t)buttons[i].pin);
   }
-  esp_deep_sleep_enable_gpio_wakeup(buttonMask(), ESP_GPIO_WAKEUP_GPIO_LOW);
+  esp_err_t err = esp_deep_sleep_enable_gpio_wakeup(buttonMask(), ESP_GPIO_WAKEUP_GPIO_LOW);
+  Serial.printf("  gpio wakeup setup: %s\n", esp_err_to_name(err));
+  Serial.println("  calling esp_deep_sleep_start()");
+  delay(100);    // let USB send the text (Serial.flush() can hang on the C3's USB port)
+
+  // Three quick flashes = we really reached esp_deep_sleep_start()
+  for (int i = 0; i < 3; i++) { ledOn(true); delay(40); ledOn(false); delay(80); }
+
   esp_deep_sleep_start();
+  Serial.println("  esp_deep_sleep_start() returned - should never happen");
 }
 
 void loop() {
