@@ -8,7 +8,7 @@
 //      Up (GPIO 1) and Down (GPIO 3) show an arrow under the name. Partial refreshes only.
 //   Serial Monitor (115200) shows each step and how long each refresh took.
 //
-// Wiring (display -> SuperMini):  VCC -> 3.3   GND -> G   DIN -> 7   CLK -> 6   CS -> 10   DC -> 20   RST -> 21   BUSY -> 5
+// Wiring (display -> SuperMini):  VCC -> 3.3   GND -> G   DIN -> 7   CLK -> 6   CS -> 21   DC -> 20   RST -> 10   BUSY -> 5
 // The display's BS switch must be on 0 (4-line SPI).
 //
 // Board: ESP32C3 Dev Module, USB CDC On Boot: Enabled.
@@ -25,9 +25,9 @@
 const int EPD_BUSY = 5;
 const int EPD_CLK  = 6;
 const int EPD_DIN  = 7;
-const int EPD_CS   = 10;
+const int EPD_CS   = 21;
 const int EPD_DC   = 20;
-const int EPD_RST  = 21;
+const int EPD_RST  = 10;
 
 // Buttons (to GND, internal pull-ups)
 const int PIN_SELECT = 0;

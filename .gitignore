@@ -12,3 +12,6 @@ HomeNetwork.h
 .vscode/
 Thumbs.db
 desktop.ini
+
+# Excel temporary/lock files (created while a workbook is open)
+~$*

@@ -22,9 +22,9 @@ Design and reasons: `DECISIONS.md` in the `ShadeMCU_CONFIGURE` repo (2026-11-13 
 | E-paper BUSY | 5 |
 | E-paper CLK | 6 |
 | E-paper DIN | 7 |
-| E-paper CS | 10 |
+| E-paper CS | 21 |
 | E-paper DC | 20 |
-| E-paper RST | 21 |
+| E-paper RST | 10 |
 | E-paper VCC / GND | 3.3 / G |
 | Leave free (boot strapping, onboard LED, BOOT button) | 2, 8, 9 |
 
@@ -46,3 +46,7 @@ Power: USB while developing. Battery later goes TP4056 OUT+ -> switch -> **5V** 
 2. E-paper test (current): `EpaperTest/EpaperTest.ino`. Module is V2 (Rev2.1) = GxEPD2_154_D67; needs the GxEPD2 library
 3. Remote: Select cycles shades learned from acks, Up/Down send with the 1/6/11 channel sweep, show the answer
 4. Battery, TP4056, case
+
+## Case
+
+Button-cap inlay icons in `case/icons/` (`up.svg`, `down.svg`, `select.svg` = circular arrow): 10 x 10 mm, filled shapes only, features at least 1.1 mm wide for a 0.4 mm nozzle. Scale to the cap in CAD; recess 0.4-0.6 mm and fill in a contrast color; print caps face down.

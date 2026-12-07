@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10mm" height="10mm" viewBox="0 0 10 10">
+  <!-- Select: circular arrow ("cycle through shades"), 1.1 mm band, 270 degree arc. -->
+  <path fill="#000" d="M6.725 2.012 A3.45 3.45 0 1 1 2.012 3.275 L1.406 2.925 L3.439 1.905 L3.571 4.175 L2.965 3.825 A2.35 2.35 0 1 0 6.175 2.965 Z"/>
+</svg>
