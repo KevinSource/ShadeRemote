@@ -57,7 +57,7 @@ Power: battery -> TP4056 -> OUT+ to the **5V** pin (never 3.3), no switch. **Nev
 
 It sleeps 20 s after the last press; any button wakes it and that press counts. On power-on it pings all shades and shows how many answered.
 
-Battery: divider ratio 2.00 (measured 2026-12-04: 4.13 V battery, both halves equal). Calibrate once in maintenance mode: measure the battery with a meter and adjust until the screen matches. Above 4.45 V it shows USB; below 3.45 V, "Charge battery".
+Battery: divider ratio 2.00 (measured 2026-12-04: 4.13 V battery, both halves equal). Calibrate once in maintenance mode: measure the battery with a meter and adjust until the screen matches. Above 4.45 V it shows USB; below 3.45 V, "Charge battery". Charging status is on the TP4056's LEDs, not the screen: **red = charging, blue = charged**.
 
 ## Steps
 
