@@ -38,7 +38,6 @@ const int PIN_DOWN   = 3;
 GxEPD2_BW<GxEPD2_154_D67, GxEPD2_154_D67::HEIGHT> display(GxEPD2_154_D67(EPD_CS, EPD_DC, EPD_RST, EPD_BUSY));
 
 const char* targets[] = {"All", "lss", "rt1", "rt2", "lft1", "lft2"};
-//const char* targets[] = {"Hi Tulany", "I Love You", "You Make Me Hard", "You're Sexy", "Marry Me!", "Smile Baby!"};
 const int TARGET_COUNT = sizeof(targets) / sizeof(targets[0]);
 int targetIndex = 0;
 int partialCount = 0;                     // full refresh every so often clears faint ghosting
@@ -175,7 +174,7 @@ void setup() {
   display.epd2.selectSPI(SPI, SPISettings(4000000, MSBFIRST, SPI_MODE0));
   // 115200 = GxEPD2 diagnostics on Serial; true = first init; 2 ms reset pulse for Waveshare boards
   display.init(115200, true, 2, false);
-  display.setRotation(0);   // 1, 2 or 3 to rotate if the text is sideways for how the display is mounted
+  display.setRotation(2);   // 1, 2 or 3 to rotate if the text is sideways for how the display is mounted
 
   fullRefreshTest();
   delay(2000);
